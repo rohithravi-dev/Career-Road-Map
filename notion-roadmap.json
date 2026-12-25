@@ -1,0 +1,2968 @@
+{
+  "title": "Career Road Map",
+  "author": "Rohith Ravi",
+  "snapshotDate": "2026-12-25",
+  "pages": {
+    "Interactive Roadmap": {
+      "file": "interactive-roadmap.html",
+      "description": "Select a branch in the diagram to see its topics and achievements. The diagram and dashboard may keep separate browser progress."
+    },
+    "Master IT Career Roadmap": {
+      "file": "index.html#overview",
+      "markdown": "## Interactive roadmap\n\n[Open your interactive career roadmap](interactive-roadmap.html)\n\nThe diagram opens in a separate tab. Checkmarks you make there are saved in that browser and tracked separately from Notion.\n\n## Current learning priorities\n\n**Primary · Data, Cloud & AI Engineering** — Phase 1, SQL Basic to Advanced. Start with PostgreSQL and the seven-day SQL plan.\n\n**Parallel · Full Stack Development** — Start HTML, CSS and JavaScript alongside SQL. Both streams use the same SQL, Python, Git, Linux, Networking and DSA foundation records.\n\n## Open a tracker\n\n- [Nine phases](index.html#roadmap) · [Phase 1 topics](index.html#foundations) · [Full Stack passion stream](index.html#fullstack)\n- [Phase 1 · Study Guide](index.html#guide) · [Phase 1 certification targets](index.html#certifications)\n- [Study Log](index.html#log) · [Projects & Portfolio](index.html#projects)\n\nThe certification tracker includes all 19 credentials named in the chat. The 13 Phase 1 targets comprise eight free and five paid entries. The chat did not identify its exact 13-entry subset, so PCAP and HackerRank Problem Solving Intermediate sit with the later or optional credentials. Provider links are references. Add a verification link when you earn a credential.\n\nMark a domain milestone complete after finishing all of its topics. Phase completion is also recorded by checking its milestone. If you add new topics or certification targets, include them in the corresponding dashboard row’s relation to count them.\n\n## Progress dashboard\n\nProgress updates from the learning and certification records. Check **Done** for a completed learning item or set a credential to **Completed**. Record study minutes in the Study Log and keep portfolio evidence in Projects.\n\nPhase 1 has a 12-week planning horizon at 2–3 hours daily. Dates are open until scheduled. The archived chat omitted its interactive topic rows and exact phase titles, so the workspace identifies the reconstructed syllabus and phase sequence..\n\n- [Projects & Portfolio](index.html#projects)\n\n- [Study Log](index.html#log)\n\n- [Certification Tracker](index.html#certifications)\n\n- [Learning Roadmap](index.html#learning)\n\n- [Progress Dashboard](index.html#dashboard)\n\n- [Phase 1 · Study Guide](index.html#guide)\n\n- [View of Progress Dashboard](index.html#dashboard-view)"
+    },
+    "Phase 1 · Study Guide": {
+      "file": "index.html#guide",
+      "markdown": "## 12-week foundation plan\n\n| Weeks | Domain |\n| --- | --- |\n| 1–4 | SQL Basic to Advanced |\n| 5–8 | Python |\n| 9 | Git & GitHub |\n| 10 | Linux & Shell Scripting |\n| 11 | Networking Fundamentals |\n| 12 | Data Structures and Algorithms |\n\nPractice Git and DSA alongside Python when useful. Use the shared foundation records for both streams. SQL has 40 reconstructed topics and Python has 23. Mark a domain complete by checking off all of its topics.\n\n## First seven days · SQL Basic\n\n1. Learn DBMS and RDBMS concepts. Install PostgreSQL and connect to it.\n2. Create tables and practice keys and data types.\n3. Study SQL command categories and practice CRUD.\n4. Filter and sort rows, and practice operators.\n5. Practice aggregates, GROUP BY and HAVING.\n6. Complete practical SQL exercises and save your queries.\n7. Practice for HackerRank SQL Basic and attempt the assessment if ready.\n\n## Learning resources\n\n- SQL · [SQLBolt](https://sqlbolt.com/), [W3Schools SQL](https://www.w3schools.com/sql/), [PostgreSQL docs](https://www.postgresql.org/docs/), [HackerRank SQL](https://www.hackerrank.com/domains/sql)\n- Python · [Official tutorial](https://docs.python.org/3/tutorial/), [CS50 Python](https://cs50.harvard.edu/python/), [HackerRank Python](https://www.hackerrank.com/domains/python)\n- Git · [GitHub Skills](https://skills.github.com/), [Pro Git](https://git-scm.com/book/en/v2)\n- Linux · [Cisco Networking Academy](https://www.netacad.com/), [Linux Journey](https://linuxjourney.com/)\n- Networking · [Cisco Networking Academy](https://www.netacad.com/), [Professor Messer](https://www.professormesser.com/)\n- DSA · [HackerRank Algorithms](https://www.hackerrank.com/domains/algorithms), [LeetCode](https://leetcode.com/), [VisuAlgo](https://visualgo.net/en)\n\n## Interview preparation\n\nPractice explaining a SQL join, a query plan, a Python bug fix and the time and space complexity of a DSA solution. Use the Study Log to capture the prompt, what you missed and the next practice step."
+    }
+  },
+  "databases": {
+    "learning": {
+      "name": "Learning Roadmap",
+      "schema": {
+        "Actual completion": {
+          "type": "date"
+        },
+        "Domain": {
+          "type": "select",
+          "options": [
+            "SQL",
+            "Python",
+            "Git & GitHub",
+            "Linux & Shell",
+            "Networking",
+            "DSA"
+          ]
+        },
+        "Done": {
+          "type": "checkbox"
+        },
+        "Level": {
+          "type": "text"
+        },
+        "Name": {
+          "type": "title"
+        },
+        "Order": {
+          "type": "number"
+        },
+        "Planned completion": {
+          "type": "date"
+        },
+        "Progress status": {
+          "type": "formula"
+        },
+        "Track": {
+          "type": "select",
+          "options": [
+            "Primary phases",
+            "Shared foundations",
+            "Full Stack"
+          ]
+        }
+      },
+      "views": [
+        {
+          "displayProperties": [
+            "Name",
+            "Actual completion",
+            "Domain",
+            "Done",
+            "Level",
+            "Order",
+            "Planned completion",
+            "Progress status",
+            "Track"
+          ],
+          "name": "Default view",
+          "type": "table"
+        },
+        {
+          "advancedFilter": {
+            "filters": [
+              {
+                "operator": "enum_is",
+                "property": "Track",
+                "propertyType": "select",
+                "type": "property",
+                "value": {
+                  "type": "exact",
+                  "value": "Primary phases"
+                }
+              }
+            ],
+            "operator": "and",
+            "type": "group"
+          },
+          "displayProperties": [
+            "Name",
+            "Done",
+            "Planned completion",
+            "Actual completion"
+          ],
+          "name": "Nine phases",
+          "sorts": [
+            {
+              "direction": "ascending",
+              "property": "Order"
+            }
+          ],
+          "type": "table"
+        },
+        {
+          "advancedFilter": {
+            "filters": [
+              {
+                "operator": "enum_is",
+                "property": "Track",
+                "propertyType": "select",
+                "type": "property",
+                "value": {
+                  "type": "exact",
+                  "value": "Shared foundations"
+                }
+              }
+            ],
+            "operator": "and",
+            "type": "group"
+          },
+          "displayProperties": [
+            "Name",
+            "Level",
+            "Done",
+            "Planned completion",
+            "Actual completion"
+          ],
+          "groupBy": {
+            "hideEmptyGroups": true,
+            "property": "Domain",
+            "propertyType": "select",
+            "sort": {
+              "type": "manual"
+            }
+          },
+          "name": "Phase 1 topics",
+          "sorts": [
+            {
+              "direction": "ascending",
+              "property": "Order"
+            }
+          ],
+          "type": "table"
+        },
+        {
+          "advancedFilter": {
+            "filters": [
+              {
+                "operator": "enum_is",
+                "property": "Track",
+                "propertyType": "select",
+                "type": "property",
+                "value": {
+                  "type": "exact",
+                  "value": "Full Stack"
+                }
+              }
+            ],
+            "operator": "and",
+            "type": "group"
+          },
+          "displayProperties": [
+            "Name",
+            "Done",
+            "Planned completion",
+            "Actual completion"
+          ],
+          "name": "Full Stack",
+          "sorts": [
+            {
+              "direction": "ascending",
+              "property": "Order"
+            }
+          ],
+          "type": "table"
+        },
+        {
+          "advancedFilter": {
+            "filters": [
+              {
+                "operator": "string_is",
+                "property": "Level",
+                "propertyType": "text",
+                "type": "property",
+                "value": {
+                  "type": "exact",
+                  "value": "Domain milestone"
+                }
+              }
+            ],
+            "operator": "and",
+            "type": "group"
+          },
+          "displayProperties": [
+            "Name",
+            "Domain",
+            "Done",
+            "Planned completion",
+            "Actual completion"
+          ],
+          "name": "Domain milestones",
+          "sorts": [
+            {
+              "direction": "ascending",
+              "property": "Order"
+            }
+          ],
+          "type": "table"
+        }
+      ],
+      "records": [
+        {
+          "id": "milestone-1",
+          "name": "SQL foundation complete",
+          "track": "Domain milestones",
+          "order": 1,
+          "domain": "SQL",
+          "level": "Domain milestone",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Check Done once every Phase 1 topic in this domain is complete. Use the dashboard’s per-domain topic count to see what remains."
+        },
+        {
+          "id": "milestone-2",
+          "name": "Python foundation complete",
+          "track": "Domain milestones",
+          "order": 2,
+          "domain": "Python",
+          "level": "Domain milestone",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Check Done once every Phase 1 topic in this domain is complete. Use the dashboard’s per-domain topic count to see what remains."
+        },
+        {
+          "id": "milestone-3",
+          "name": "Git & GitHub foundation complete",
+          "track": "Domain milestones",
+          "order": 3,
+          "domain": "Git & GitHub",
+          "level": "Domain milestone",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Check Done once every Phase 1 topic in this domain is complete. Use the dashboard’s per-domain topic count to see what remains."
+        },
+        {
+          "id": "milestone-4",
+          "name": "Linux & Shell foundation complete",
+          "track": "Domain milestones",
+          "order": 4,
+          "domain": "Linux & Shell",
+          "level": "Domain milestone",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Check Done once every Phase 1 topic in this domain is complete. Use the dashboard’s per-domain topic count to see what remains."
+        },
+        {
+          "id": "milestone-5",
+          "name": "Networking foundation complete",
+          "track": "Domain milestones",
+          "order": 5,
+          "domain": "Networking",
+          "level": "Domain milestone",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Check Done once every Phase 1 topic in this domain is complete. Use the dashboard’s per-domain topic count to see what remains."
+        },
+        {
+          "id": "milestone-6",
+          "name": "DSA foundation complete",
+          "track": "Domain milestones",
+          "order": 6,
+          "domain": "DSA",
+          "level": "Domain milestone",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Check Done once every Phase 1 topic in this domain is complete. Use the dashboard’s per-domain topic count to see what remains."
+        },
+        {
+          "id": "full-1",
+          "name": "HTML",
+          "track": "Full Stack",
+          "order": 1,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Build semantic pages with accessible forms."
+        },
+        {
+          "id": "full-2",
+          "name": "CSS",
+          "track": "Full Stack",
+          "order": 2,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Practice layouts with Flexbox, Grid and responsive design."
+        },
+        {
+          "id": "full-3",
+          "name": "JavaScript",
+          "track": "Full Stack",
+          "order": 3,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Use DOM events, modules, async requests and error handling."
+        },
+        {
+          "id": "full-4",
+          "name": "TypeScript",
+          "track": "Full Stack",
+          "order": 4,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Type components, API responses and shared interfaces."
+        },
+        {
+          "id": "full-5",
+          "name": "React",
+          "track": "Full Stack",
+          "order": 5,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Build stateful components and test user flows."
+        },
+        {
+          "id": "full-6",
+          "name": "Next.js",
+          "track": "Full Stack",
+          "order": 6,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Practice routing and server-side rendering."
+        },
+        {
+          "id": "full-7",
+          "name": "Java",
+          "track": "Full Stack",
+          "order": 7,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Practice collections, error handling and object-oriented design."
+        },
+        {
+          "id": "full-8",
+          "name": "Spring Boot",
+          "track": "Full Stack",
+          "order": 8,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Build and test a service backed by a relational database."
+        },
+        {
+          "id": "full-9",
+          "name": "REST and GraphQL APIs",
+          "track": "Full Stack",
+          "order": 9,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Design an API contract, validate input and document endpoints."
+        },
+        {
+          "id": "full-10",
+          "name": "Authentication and authorization",
+          "track": "Full Stack",
+          "order": 10,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Use established JWT and OAuth 2.0 libraries and document access rules."
+        },
+        {
+          "id": "full-11",
+          "name": "Application data and caching",
+          "track": "Full Stack",
+          "order": 11,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Apply shared SQL with PostgreSQL or MySQL. Explore MongoDB and Redis when a project needs them."
+        },
+        {
+          "id": "full-12",
+          "name": "Alternative backend with FastAPI",
+          "track": "Full Stack",
+          "order": 12,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Use shared Python to build a small API."
+        },
+        {
+          "id": "full-13",
+          "name": "Application testing",
+          "track": "Full Stack",
+          "order": 13,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Use JUnit, Postman and Playwright for unit, API and browser coverage."
+        },
+        {
+          "id": "full-14",
+          "name": "Deployment and observability",
+          "track": "Full Stack",
+          "order": 14,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Deploy with AWS, Docker and CI/CD. Explore Kubernetes, Jenkins, GitHub Actions, Dynatrace and Grafana alongside the primary phases."
+        },
+        {
+          "id": "full-15",
+          "name": "Full Stack portfolio capstone",
+          "track": "Full Stack",
+          "order": 15,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Ship a React and Spring Boot app with a database, automated tests, deployment and a demo. Add Kafka if the design calls for events."
+        },
+        {
+          "id": "phase-1",
+          "name": "Phase 1 — Core Foundations",
+          "track": "Primary phases",
+          "order": 1,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Complete the six shared domains using the Phase 1 topic tracker. Preserve SQL queries, Python scripts and Git history as evidence.\n\nTarget duration is 12 weeks. Core Foundations is the confirmed first phase."
+        },
+        {
+          "id": "phase-2",
+          "name": "Phase 2 — Advanced Databases & SQL",
+          "track": "Primary phases",
+          "order": 2,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Deepen PostgreSQL skills through relational design, indexing, query plans and transactions. Build and tune a database workload.\n\nPhase title and sequence reconstructed from the technologies in the archived chat."
+        },
+        {
+          "id": "phase-3",
+          "name": "Phase 3 — Data Engineering",
+          "track": "Primary phases",
+          "order": 3,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Build a batch pipeline covering ingestion, transformations, data modeling, quality checks, orchestration and Spark fundamentals.\n\nPhase title and sequence reconstructed from the technologies in the archived chat."
+        },
+        {
+          "id": "phase-4",
+          "name": "Phase 4 — AWS Cloud Engineering",
+          "track": "Primary phases",
+          "order": 4,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Practice IAM, networking, compute, object storage and managed databases. Deploy a small workload and document its cost and security choices.\n\nPhase title and sequence reconstructed from the technologies in the archived chat."
+        },
+        {
+          "id": "phase-5",
+          "name": "Phase 5 — DevOps & Platform Engineering",
+          "track": "Primary phases",
+          "order": 5,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Containerize an application and automate testing and deployment with Docker, Kubernetes, Jenkins or GitHub Actions.\n\nPhase title and sequence reconstructed from the technologies in the archived chat."
+        },
+        {
+          "id": "phase-6",
+          "name": "Phase 6 — Kafka & Real-Time Data Engineering",
+          "track": "Primary phases",
+          "order": 6,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Build a streaming workload with producers, consumers, partitions, consumer groups and recoverable processing.\n\nPhase title and sequence reconstructed from the technologies in the archived chat."
+        },
+        {
+          "id": "phase-7",
+          "name": "Phase 7 — SRE & Dynatrace",
+          "track": "Primary phases",
+          "order": 7,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Define service-level objectives, instrument a service and investigate a simulated reliability incident with telemetry.\n\nPhase title and sequence reconstructed from the technologies in the archived chat."
+        },
+        {
+          "id": "phase-8",
+          "name": "Phase 8 — AI Engineering",
+          "track": "Primary phases",
+          "order": 8,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Build an application that uses an AI API, retrieval-augmented generation and a repeatable evaluation set.\n\nPhase title and sequence reconstructed from the technologies in the archived chat."
+        },
+        {
+          "id": "phase-9",
+          "name": "Phase 9 — Solutions & Enterprise Architecture",
+          "track": "Primary phases",
+          "order": 9,
+          "domain": null,
+          "level": "",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": "Document tradeoffs for a capstone spanning applications, data and cloud services. Produce diagrams, architecture decisions and a portfolio walkthrough.\n\nPhase title and sequence reconstructed from the technologies in the archived chat."
+        },
+        {
+          "id": "topic-1001",
+          "name": "DBMS and RDBMS",
+          "track": "Shared foundations",
+          "order": 1001,
+          "domain": "SQL",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1002",
+          "name": "Install PostgreSQL and connect with psql",
+          "track": "Shared foundations",
+          "order": 1002,
+          "domain": "SQL",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1003",
+          "name": "Create databases and tables",
+          "track": "Shared foundations",
+          "order": 1003,
+          "domain": "SQL",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1004",
+          "name": "Data types and NULL",
+          "track": "Shared foundations",
+          "order": 1004,
+          "domain": "SQL",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1005",
+          "name": "Primary and foreign keys",
+          "track": "Shared foundations",
+          "order": 1005,
+          "domain": "SQL",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1006",
+          "name": "Constraints and defaults",
+          "track": "Shared foundations",
+          "order": 1006,
+          "domain": "SQL",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1007",
+          "name": "DDL, DML, DQL, DCL and TCL",
+          "track": "Shared foundations",
+          "order": 1007,
+          "domain": "SQL",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1008",
+          "name": "INSERT and SELECT",
+          "track": "Shared foundations",
+          "order": 1008,
+          "domain": "SQL",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1009",
+          "name": "UPDATE and DELETE",
+          "track": "Shared foundations",
+          "order": 1009,
+          "domain": "SQL",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1010",
+          "name": "WHERE and comparison operators",
+          "track": "Shared foundations",
+          "order": 1010,
+          "domain": "SQL",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1011",
+          "name": "AND, OR and NOT",
+          "track": "Shared foundations",
+          "order": 1011,
+          "domain": "SQL",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1012",
+          "name": "IN, BETWEEN and LIKE",
+          "track": "Shared foundations",
+          "order": 1012,
+          "domain": "SQL",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1013",
+          "name": "ORDER BY, LIMIT and OFFSET",
+          "track": "Shared foundations",
+          "order": 1013,
+          "domain": "SQL",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1014",
+          "name": "DISTINCT and aliases",
+          "track": "Shared foundations",
+          "order": 1014,
+          "domain": "SQL",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1015",
+          "name": "Aggregate functions",
+          "track": "Shared foundations",
+          "order": 1015,
+          "domain": "SQL",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1016",
+          "name": "GROUP BY and HAVING",
+          "track": "Shared foundations",
+          "order": 1016,
+          "domain": "SQL",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1101",
+          "name": "INNER JOIN",
+          "track": "Shared foundations",
+          "order": 1101,
+          "domain": "SQL",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1102",
+          "name": "LEFT and RIGHT JOIN",
+          "track": "Shared foundations",
+          "order": 1102,
+          "domain": "SQL",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1103",
+          "name": "FULL OUTER JOIN",
+          "track": "Shared foundations",
+          "order": 1103,
+          "domain": "SQL",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1104",
+          "name": "CROSS JOIN and self-joins",
+          "track": "Shared foundations",
+          "order": 1104,
+          "domain": "SQL",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1105",
+          "name": "Set operations",
+          "track": "Shared foundations",
+          "order": 1105,
+          "domain": "SQL",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1106",
+          "name": "Scalar and multi-row subqueries",
+          "track": "Shared foundations",
+          "order": 1106,
+          "domain": "SQL",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1107",
+          "name": "Correlated subqueries and EXISTS",
+          "track": "Shared foundations",
+          "order": 1107,
+          "domain": "SQL",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1108",
+          "name": "CASE expressions",
+          "track": "Shared foundations",
+          "order": 1108,
+          "domain": "SQL",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1109",
+          "name": "String and numeric functions",
+          "track": "Shared foundations",
+          "order": 1109,
+          "domain": "SQL",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1110",
+          "name": "Date and time functions",
+          "track": "Shared foundations",
+          "order": 1110,
+          "domain": "SQL",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1111",
+          "name": "Casting and COALESCE",
+          "track": "Shared foundations",
+          "order": 1111,
+          "domain": "SQL",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1112",
+          "name": "Common table expressions",
+          "track": "Shared foundations",
+          "order": 1112,
+          "domain": "SQL",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1113",
+          "name": "Views and materialized views",
+          "track": "Shared foundations",
+          "order": 1113,
+          "domain": "SQL",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1114",
+          "name": "Relational modeling and normalization",
+          "track": "Shared foundations",
+          "order": 1114,
+          "domain": "SQL",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1201",
+          "name": "Window partitions and ordering",
+          "track": "Shared foundations",
+          "order": 1201,
+          "domain": "SQL",
+          "level": "Advanced",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1202",
+          "name": "ROW_NUMBER, RANK and DENSE_RANK",
+          "track": "Shared foundations",
+          "order": 1202,
+          "domain": "SQL",
+          "level": "Advanced",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1203",
+          "name": "LAG and LEAD",
+          "track": "Shared foundations",
+          "order": 1203,
+          "domain": "SQL",
+          "level": "Advanced",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1204",
+          "name": "Running totals and window frames",
+          "track": "Shared foundations",
+          "order": 1204,
+          "domain": "SQL",
+          "level": "Advanced",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1205",
+          "name": "Recursive CTEs",
+          "track": "Shared foundations",
+          "order": 1205,
+          "domain": "SQL",
+          "level": "Advanced",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1206",
+          "name": "Indexes and index selection",
+          "track": "Shared foundations",
+          "order": 1206,
+          "domain": "SQL",
+          "level": "Advanced",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1207",
+          "name": "EXPLAIN and EXPLAIN ANALYZE",
+          "track": "Shared foundations",
+          "order": 1207,
+          "domain": "SQL",
+          "level": "Advanced",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1208",
+          "name": "Transactions and ACID",
+          "track": "Shared foundations",
+          "order": 1208,
+          "domain": "SQL",
+          "level": "Advanced",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1209",
+          "name": "Isolation levels and locks",
+          "track": "Shared foundations",
+          "order": 1209,
+          "domain": "SQL",
+          "level": "Advanced",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-1210",
+          "name": "Query optimization and capstone practice",
+          "track": "Shared foundations",
+          "order": 1210,
+          "domain": "SQL",
+          "level": "Advanced",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2001",
+          "name": "Environment setup and running scripts",
+          "track": "Shared foundations",
+          "order": 2001,
+          "domain": "Python",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2002",
+          "name": "Variables and built-in types",
+          "track": "Shared foundations",
+          "order": 2002,
+          "domain": "Python",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2003",
+          "name": "Operators and expressions",
+          "track": "Shared foundations",
+          "order": 2003,
+          "domain": "Python",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2004",
+          "name": "Strings and formatting",
+          "track": "Shared foundations",
+          "order": 2004,
+          "domain": "Python",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2005",
+          "name": "Conditionals",
+          "track": "Shared foundations",
+          "order": 2005,
+          "domain": "Python",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2006",
+          "name": "For and while loops",
+          "track": "Shared foundations",
+          "order": 2006,
+          "domain": "Python",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2007",
+          "name": "Lists",
+          "track": "Shared foundations",
+          "order": 2007,
+          "domain": "Python",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2008",
+          "name": "Tuples and sets",
+          "track": "Shared foundations",
+          "order": 2008,
+          "domain": "Python",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2009",
+          "name": "Dictionaries",
+          "track": "Shared foundations",
+          "order": 2009,
+          "domain": "Python",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2010",
+          "name": "Functions and parameters",
+          "track": "Shared foundations",
+          "order": 2010,
+          "domain": "Python",
+          "level": "Basic",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2101",
+          "name": "Scope and return values",
+          "track": "Shared foundations",
+          "order": 2101,
+          "domain": "Python",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2102",
+          "name": "Comprehensions",
+          "track": "Shared foundations",
+          "order": 2102,
+          "domain": "Python",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2103",
+          "name": "Modules and packages",
+          "track": "Shared foundations",
+          "order": 2103,
+          "domain": "Python",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2104",
+          "name": "Virtual environments and pip",
+          "track": "Shared foundations",
+          "order": 2104,
+          "domain": "Python",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2105",
+          "name": "Exceptions",
+          "track": "Shared foundations",
+          "order": 2105,
+          "domain": "Python",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2106",
+          "name": "File handling and pathlib",
+          "track": "Shared foundations",
+          "order": 2106,
+          "domain": "Python",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2107",
+          "name": "CSV and JSON",
+          "track": "Shared foundations",
+          "order": 2107,
+          "domain": "Python",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2108",
+          "name": "Classes and objects",
+          "track": "Shared foundations",
+          "order": 2108,
+          "domain": "Python",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2109",
+          "name": "Inheritance and composition",
+          "track": "Shared foundations",
+          "order": 2109,
+          "domain": "Python",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2110",
+          "name": "Iterators and generators",
+          "track": "Shared foundations",
+          "order": 2110,
+          "domain": "Python",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2111",
+          "name": "Unit testing and debugging",
+          "track": "Shared foundations",
+          "order": 2111,
+          "domain": "Python",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2112",
+          "name": "HTTP APIs and JSON responses",
+          "track": "Shared foundations",
+          "order": 2112,
+          "domain": "Python",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-2113",
+          "name": "PostgreSQL connectivity and a mini ETL script",
+          "track": "Shared foundations",
+          "order": 2113,
+          "domain": "Python",
+          "level": "Intermediate",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-3001",
+          "name": "Repository setup and git init",
+          "track": "Shared foundations",
+          "order": 3001,
+          "domain": "Git & GitHub",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-3002",
+          "name": "Working tree, staging and commits",
+          "track": "Shared foundations",
+          "order": 3002,
+          "domain": "Git & GitHub",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-3003",
+          "name": "History and diffs",
+          "track": "Shared foundations",
+          "order": 3003,
+          "domain": "Git & GitHub",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-3004",
+          "name": "Branches and merges",
+          "track": "Shared foundations",
+          "order": 3004,
+          "domain": "Git & GitHub",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-3005",
+          "name": "Merge conflict resolution",
+          "track": "Shared foundations",
+          "order": 3005,
+          "domain": "Git & GitHub",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-3006",
+          "name": "Remotes, push and pull",
+          "track": "Shared foundations",
+          "order": 3006,
+          "domain": "Git & GitHub",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-3007",
+          "name": "Pull requests and review",
+          "track": "Shared foundations",
+          "order": 3007,
+          "domain": "Git & GitHub",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-3008",
+          "name": "Git ignore and safe revert",
+          "track": "Shared foundations",
+          "order": 3008,
+          "domain": "Git & GitHub",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-4001",
+          "name": "Filesystem navigation and file operations",
+          "track": "Shared foundations",
+          "order": 4001,
+          "domain": "Linux & Shell",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-4002",
+          "name": "Users, groups and permissions",
+          "track": "Shared foundations",
+          "order": 4002,
+          "domain": "Linux & Shell",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-4003",
+          "name": "Processes and signals",
+          "track": "Shared foundations",
+          "order": 4003,
+          "domain": "Linux & Shell",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-4004",
+          "name": "Pipes and redirection",
+          "track": "Shared foundations",
+          "order": 4004,
+          "domain": "Linux & Shell",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-4005",
+          "name": "Search and text processing",
+          "track": "Shared foundations",
+          "order": 4005,
+          "domain": "Linux & Shell",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-4006",
+          "name": "Packages and environment variables",
+          "track": "Shared foundations",
+          "order": 4006,
+          "domain": "Linux & Shell",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-4007",
+          "name": "Bash variables and quoting",
+          "track": "Shared foundations",
+          "order": 4007,
+          "domain": "Linux & Shell",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-4008",
+          "name": "Conditionals, loops and scripts",
+          "track": "Shared foundations",
+          "order": 4008,
+          "domain": "Linux & Shell",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-4009",
+          "name": "Logs, services and scheduling",
+          "track": "Shared foundations",
+          "order": 4009,
+          "domain": "Linux & Shell",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-5001",
+          "name": "OSI and TCP/IP models",
+          "track": "Shared foundations",
+          "order": 5001,
+          "domain": "Networking",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-5002",
+          "name": "IPv4 addressing and subnets",
+          "track": "Shared foundations",
+          "order": 5002,
+          "domain": "Networking",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-5003",
+          "name": "Routing and NAT",
+          "track": "Shared foundations",
+          "order": 5003,
+          "domain": "Networking",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-5004",
+          "name": "TCP, UDP and ports",
+          "track": "Shared foundations",
+          "order": 5004,
+          "domain": "Networking",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-5005",
+          "name": "DNS and DHCP",
+          "track": "Shared foundations",
+          "order": 5005,
+          "domain": "Networking",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-5006",
+          "name": "HTTP, HTTPS and TLS",
+          "track": "Shared foundations",
+          "order": 5006,
+          "domain": "Networking",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-5007",
+          "name": "Firewalls and network boundaries",
+          "track": "Shared foundations",
+          "order": 5007,
+          "domain": "Networking",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-5008",
+          "name": "Connectivity and DNS troubleshooting",
+          "track": "Shared foundations",
+          "order": 5008,
+          "domain": "Networking",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-6001",
+          "name": "Big O time and space complexity",
+          "track": "Shared foundations",
+          "order": 6001,
+          "domain": "DSA",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-6002",
+          "name": "Arrays and strings",
+          "track": "Shared foundations",
+          "order": 6002,
+          "domain": "DSA",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-6003",
+          "name": "Hash maps and sets",
+          "track": "Shared foundations",
+          "order": 6003,
+          "domain": "DSA",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-6004",
+          "name": "Linked lists",
+          "track": "Shared foundations",
+          "order": 6004,
+          "domain": "DSA",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-6005",
+          "name": "Stacks and queues",
+          "track": "Shared foundations",
+          "order": 6005,
+          "domain": "DSA",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-6006",
+          "name": "Recursion",
+          "track": "Shared foundations",
+          "order": 6006,
+          "domain": "DSA",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-6007",
+          "name": "Searching and sorting",
+          "track": "Shared foundations",
+          "order": 6007,
+          "domain": "DSA",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-6008",
+          "name": "Trees and graph traversal",
+          "track": "Shared foundations",
+          "order": 6008,
+          "domain": "DSA",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-6009",
+          "name": "Two pointers and sliding windows",
+          "track": "Shared foundations",
+          "order": 6009,
+          "domain": "DSA",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "topic-6010",
+          "name": "Introductory dynamic programming",
+          "track": "Shared foundations",
+          "order": 6010,
+          "domain": "DSA",
+          "level": "Foundation",
+          "done": false,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        }
+      ]
+    },
+    "cert": {
+      "name": "Certification Tracker",
+      "schema": {
+        "Actual completion": {
+          "type": "date"
+        },
+        "Cost": {
+          "type": "select",
+          "options": [
+            "Free",
+            "Paid"
+          ]
+        },
+        "Domain": {
+          "type": "text"
+        },
+        "Earned": {
+          "type": "formula"
+        },
+        "Exam code": {
+          "type": "text"
+        },
+        "Name": {
+          "type": "title"
+        },
+        "Order": {
+          "type": "number"
+        },
+        "Planned completion": {
+          "type": "date"
+        },
+        "Provider": {
+          "type": "url"
+        },
+        "Scope": {
+          "type": "select",
+          "options": [
+            "Phase 1",
+            "Later or optional"
+          ]
+        },
+        "Status": {
+          "type": "status",
+          "groups": {
+            "complete": [
+              "Completed"
+            ],
+            "in_progress": [
+              "In progress"
+            ],
+            "to_do": [
+              "Not started"
+            ]
+          },
+          "default": "Not started"
+        },
+        "Type": {
+          "type": "select",
+          "options": [
+            "Skill certificate",
+            "Course badge",
+            "Exam credential"
+          ]
+        },
+        "Verification link": {
+          "type": "url"
+        }
+      },
+      "views": [
+        {
+          "displayProperties": [
+            "Name",
+            "Actual completion",
+            "Cost",
+            "Domain",
+            "Earned",
+            "Exam code",
+            "Order",
+            "Planned completion",
+            "Provider",
+            "Scope",
+            "Status",
+            "Type",
+            "Verification link"
+          ],
+          "name": "Default view",
+          "type": "table"
+        },
+        {
+          "advancedFilter": {
+            "filters": [
+              {
+                "operator": "enum_is",
+                "property": "Scope",
+                "propertyType": "select",
+                "type": "property",
+                "value": {
+                  "type": "exact",
+                  "value": "Phase 1"
+                }
+              }
+            ],
+            "operator": "and",
+            "type": "group"
+          },
+          "displayProperties": [
+            "Name",
+            "Domain",
+            "Cost",
+            "Type",
+            "Status",
+            "Planned completion",
+            "Actual completion",
+            "Verification link"
+          ],
+          "name": "Phase 1 targets",
+          "sorts": [
+            {
+              "direction": "ascending",
+              "property": "Order"
+            }
+          ],
+          "type": "table"
+        },
+        {
+          "advancedFilter": {
+            "filters": [
+              {
+                "operator": "enum_is",
+                "property": "Scope",
+                "propertyType": "select",
+                "type": "property",
+                "value": {
+                  "type": "exact",
+                  "value": "Later or optional"
+                }
+              }
+            ],
+            "operator": "and",
+            "type": "group"
+          },
+          "displayProperties": [
+            "Name",
+            "Domain",
+            "Cost",
+            "Type",
+            "Status",
+            "Exam code"
+          ],
+          "name": "Later or optional",
+          "sorts": [
+            {
+              "direction": "ascending",
+              "property": "Order"
+            }
+          ],
+          "type": "table"
+        }
+      ],
+      "records": [
+        {
+          "id": "cert-1",
+          "name": "HackerRank SQL Basic",
+          "domain": "SQL",
+          "scope": "Phase 1",
+          "type": "Skill certificate",
+          "cost": "Free",
+          "code": "",
+          "provider": "https://www.hackerrank.com/skills-verification",
+          "status": "Not started",
+          "verification": "",
+          "order": 1,
+          "planned": null,
+          "actual": null,
+          "body": "First target. Attempt after the SQL Basic practice week when ready."
+        },
+        {
+          "id": "cert-2",
+          "name": "HackerRank SQL Intermediate",
+          "domain": "SQL",
+          "scope": "Phase 1",
+          "type": "Skill certificate",
+          "cost": "Free",
+          "code": "",
+          "provider": "https://www.hackerrank.com/skills-verification",
+          "status": "Not started",
+          "verification": "",
+          "order": 2,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "cert-3",
+          "name": "HackerRank SQL Advanced",
+          "domain": "SQL",
+          "scope": "Phase 1",
+          "type": "Skill certificate",
+          "cost": "Free",
+          "code": "",
+          "provider": "https://www.hackerrank.com/skills-verification",
+          "status": "Not started",
+          "verification": "",
+          "order": 3,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "cert-4",
+          "name": "HackerRank Python Basic",
+          "domain": "Python",
+          "scope": "Phase 1",
+          "type": "Skill certificate",
+          "cost": "Free",
+          "code": "",
+          "provider": "https://www.hackerrank.com/skills-verification",
+          "status": "Not started",
+          "verification": "",
+          "order": 4,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "cert-5",
+          "name": "Certified Entry-Level Python Programmer",
+          "domain": "Python",
+          "scope": "Phase 1",
+          "type": "Exam credential",
+          "cost": "Paid",
+          "code": "PCEP-30-03",
+          "provider": "https://pythoninstitute.org/",
+          "status": "Not started",
+          "verification": "",
+          "order": 5,
+          "planned": null,
+          "actual": null,
+          "body": "Classification and any exam code are carried over from the plan. Confirm current details with the provider before booking."
+        },
+        {
+          "id": "cert-6",
+          "name": "Certified Associate Python Programmer",
+          "domain": "Python",
+          "scope": "Later or optional",
+          "type": "Exam credential",
+          "cost": "Paid",
+          "code": "PCAP",
+          "provider": "https://pythoninstitute.org/",
+          "status": "Not started",
+          "verification": "",
+          "order": 6,
+          "planned": null,
+          "actual": null,
+          "body": "Deferred to match the 13-target baseline. The archived chat lists this credential but does not identify which two of its 15 otherwise eligible entries were excluded.\n\nClassification and any exam code are carried over from the plan. Confirm current details with the provider before booking."
+        },
+        {
+          "id": "cert-7",
+          "name": "GitHub Skills course achievements",
+          "domain": "Git & GitHub",
+          "scope": "Phase 1",
+          "type": "Course badge",
+          "cost": "Free",
+          "code": "",
+          "provider": "https://skills.github.com/",
+          "status": "Not started",
+          "verification": "",
+          "order": 7,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "cert-8",
+          "name": "GitHub Foundations",
+          "domain": "Git & GitHub",
+          "scope": "Phase 1",
+          "type": "Exam credential",
+          "cost": "Paid",
+          "code": "GH-900",
+          "provider": "https://resources.github.com/learn/certifications/",
+          "status": "Not started",
+          "verification": "",
+          "order": 8,
+          "planned": null,
+          "actual": null,
+          "body": "Classification and any exam code are carried over from the plan. Confirm current details with the provider before booking."
+        },
+        {
+          "id": "cert-9",
+          "name": "Cisco Linux Essentials course badge",
+          "domain": "Linux & Shell",
+          "scope": "Phase 1",
+          "type": "Course badge",
+          "cost": "Free",
+          "code": "",
+          "provider": "https://www.netacad.com/",
+          "status": "Not started",
+          "verification": "",
+          "order": 9,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "cert-10",
+          "name": "LPI Linux Essentials",
+          "domain": "Linux & Shell",
+          "scope": "Phase 1",
+          "type": "Exam credential",
+          "cost": "Paid",
+          "code": "010-200",
+          "provider": "https://www.lpi.org/our-certifications/linux-essentials-overview/",
+          "status": "Not started",
+          "verification": "",
+          "order": 10,
+          "planned": null,
+          "actual": null,
+          "body": "Classification and any exam code are carried over from the plan. Confirm current details with the provider before booking."
+        },
+        {
+          "id": "cert-11",
+          "name": "Linux Foundation Certified IT Associate",
+          "domain": "Linux & Shell",
+          "scope": "Phase 1",
+          "type": "Exam credential",
+          "cost": "Paid",
+          "code": "LFCA",
+          "provider": "https://training.linuxfoundation.org/",
+          "status": "Not started",
+          "verification": "",
+          "order": 11,
+          "planned": null,
+          "actual": null,
+          "body": "Included in the Phase 1 target count.\n\nClassification and any exam code are carried over from the plan. Confirm current details with the provider before booking."
+        },
+        {
+          "id": "cert-12",
+          "name": "Cisco Networking Basics course badge",
+          "domain": "Networking",
+          "scope": "Phase 1",
+          "type": "Course badge",
+          "cost": "Free",
+          "code": "",
+          "provider": "https://www.netacad.com/",
+          "status": "Not started",
+          "verification": "",
+          "order": 12,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "cert-13",
+          "name": "Cisco Certified Support Technician Networking",
+          "domain": "Networking",
+          "scope": "Phase 1",
+          "type": "Exam credential",
+          "cost": "Paid",
+          "code": "100-150",
+          "provider": "https://www.netacad.com/",
+          "status": "Not started",
+          "verification": "",
+          "order": 13,
+          "planned": null,
+          "actual": null,
+          "body": "Classification and any exam code are carried over from the plan. Confirm current details with the provider before booking."
+        },
+        {
+          "id": "cert-14",
+          "name": "HackerRank Problem Solving Basic",
+          "domain": "DSA",
+          "scope": "Phase 1",
+          "type": "Skill certificate",
+          "cost": "Free",
+          "code": "",
+          "provider": "https://www.hackerrank.com/skills-verification",
+          "status": "Not started",
+          "verification": "",
+          "order": 14,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "cert-15",
+          "name": "HackerRank Problem Solving Intermediate",
+          "domain": "DSA",
+          "scope": "Later or optional",
+          "type": "Skill certificate",
+          "cost": "Free",
+          "code": "",
+          "provider": "https://www.hackerrank.com/skills-verification",
+          "status": "Not started",
+          "verification": "",
+          "order": 15,
+          "planned": null,
+          "actual": null,
+          "body": ""
+        },
+        {
+          "id": "cert-16",
+          "name": "Oracle Database SQL Associate",
+          "domain": "SQL",
+          "scope": "Later or optional",
+          "type": "Exam credential",
+          "cost": "Paid",
+          "code": "",
+          "provider": "https://education.oracle.com/",
+          "status": "Not started",
+          "verification": "",
+          "order": 16,
+          "planned": null,
+          "actual": null,
+          "body": "Phase 2 option from the source.\n\nClassification and any exam code are carried over from the plan. Confirm current details with the provider before booking."
+        },
+        {
+          "id": "cert-17",
+          "name": "Red Hat Certified System Administrator",
+          "domain": "Linux & Shell",
+          "scope": "Later or optional",
+          "type": "Exam credential",
+          "cost": "Paid",
+          "code": "EX200",
+          "provider": "https://www.redhat.com/en/services/certification",
+          "status": "Not started",
+          "verification": "",
+          "order": 17,
+          "planned": null,
+          "actual": null,
+          "body": "Later-phase option from the source.\n\nClassification and any exam code are carried over from the plan. Confirm current details with the provider before booking."
+        },
+        {
+          "id": "cert-18",
+          "name": "Cisco CCNA",
+          "domain": "Networking",
+          "scope": "Later or optional",
+          "type": "Exam credential",
+          "cost": "Paid",
+          "code": "200-301",
+          "provider": "https://www.netacad.com/",
+          "status": "Not started",
+          "verification": "",
+          "order": 18,
+          "planned": null,
+          "actual": null,
+          "body": "Optional networking specialization.\n\nClassification and any exam code are carried over from the plan. Confirm current details with the provider before booking."
+        },
+        {
+          "id": "cert-19",
+          "name": "CompTIA Network+",
+          "domain": "Networking",
+          "scope": "Later or optional",
+          "type": "Exam credential",
+          "cost": "Paid",
+          "code": "N10-009",
+          "provider": "https://www.comptia.org/",
+          "status": "Not started",
+          "verification": "",
+          "order": 19,
+          "planned": null,
+          "actual": null,
+          "body": "Optional networking specialization.\n\nClassification and any exam code are carried over from the plan. Confirm current details with the provider before booking."
+        }
+      ]
+    },
+    "projects": {
+      "name": "Projects & Portfolio",
+      "schema": {
+        "Actual completion": {
+          "type": "date"
+        },
+        "Demo": {
+          "type": "url"
+        },
+        "Planned completion": {
+          "type": "date"
+        },
+        "Project": {
+          "type": "title"
+        },
+        "Repository": {
+          "type": "url"
+        },
+        "Skills": {
+          "type": "text"
+        },
+        "Status": {
+          "type": "status",
+          "groups": {
+            "complete": [
+              "Completed"
+            ],
+            "in_progress": [
+              "In progress"
+            ],
+            "to_do": [
+              "Not started"
+            ]
+          },
+          "default": "Not started"
+        },
+        "Stream": {
+          "type": "select",
+          "options": [
+            "Shared foundations",
+            "Primary career",
+            "Full Stack"
+          ]
+        }
+      },
+      "views": [
+        {
+          "displayProperties": [
+            "Project",
+            "Actual completion",
+            "Demo",
+            "Planned completion",
+            "Repository",
+            "Skills",
+            "Status",
+            "Stream"
+          ],
+          "name": "Default view",
+          "type": "table"
+        },
+        {
+          "cardLayoutMode": "default",
+          "displayProperties": [
+            "Project",
+            "Stream",
+            "Planned completion"
+          ],
+          "fullWidthProperties": [],
+          "groupBy": {
+            "groupBy": "option",
+            "hideEmptyGroups": false,
+            "property": "Status",
+            "propertyType": "status",
+            "sort": {
+              "type": "ascending"
+            }
+          },
+          "name": "Project board",
+          "type": "board"
+        }
+      ],
+      "records": [
+        {
+          "id": "proj-1",
+          "name": "Batch data pipeline",
+          "stream": "Primary career",
+          "skills": "Python, PostgreSQL, ETL",
+          "body": "Ingest a public dataset, validate transformations and document the pipeline and its quality checks.",
+          "status": "Not started",
+          "repository": "",
+          "demo": "",
+          "planned": null,
+          "actual": null
+        },
+        {
+          "id": "proj-2",
+          "name": "Responsive portfolio site",
+          "stream": "Full Stack",
+          "skills": "HTML, CSS, JavaScript",
+          "body": "Publish a responsive portfolio page and test semantic HTML, keyboard navigation and mobile layout.",
+          "status": "Not started",
+          "repository": "",
+          "demo": "",
+          "planned": null,
+          "actual": null
+        },
+        {
+          "id": "proj-3",
+          "name": "React and Spring Boot application",
+          "stream": "Full Stack",
+          "skills": "React, Java, Spring Boot, PostgreSQL",
+          "body": "Build a tested application with an API, a database and a deployed demo.",
+          "status": "Not started",
+          "repository": "",
+          "demo": "",
+          "planned": null,
+          "actual": null
+        },
+        {
+          "id": "proj-4",
+          "name": "PostgreSQL query portfolio",
+          "stream": "Shared foundations",
+          "skills": "PostgreSQL, SQL, Git",
+          "body": "Create a small relational database, add sample data and publish basic through advanced queries with a README.",
+          "status": "Not started",
+          "repository": "",
+          "demo": "",
+          "planned": null,
+          "actual": null
+        }
+      ]
+    },
+    "study": {
+      "name": "Study Log",
+      "schema": {
+        "Date": {
+          "type": "date"
+        },
+        "Evidence": {
+          "type": "url"
+        },
+        "Hours": {
+          "type": "formula"
+        },
+        "Minutes": {
+          "type": "number"
+        },
+        "Next step": {
+          "type": "text"
+        },
+        "Session": {
+          "type": "title"
+        },
+        "Stream": {
+          "type": "select",
+          "options": [
+            "Shared foundations",
+            "Primary career",
+            "Full Stack"
+          ]
+        },
+        "Topic": {
+          "type": "text"
+        }
+      },
+      "views": [
+        {
+          "displayProperties": [
+            "Session",
+            "Date",
+            "Evidence",
+            "Hours",
+            "Minutes",
+            "Next step",
+            "Stream",
+            "Topic"
+          ],
+          "name": "Default view",
+          "type": "table"
+        },
+        {
+          "displayProperties": [
+            "Session",
+            "Date",
+            "Stream",
+            "Topic",
+            "Minutes",
+            "Hours",
+            "Next step"
+          ],
+          "name": "Daily sessions",
+          "sorts": [
+            {
+              "direction": "descending",
+              "property": "Date"
+            }
+          ],
+          "type": "table"
+        }
+      ],
+      "records": []
+    },
+    "dashboard": {
+      "name": "Progress Dashboard",
+      "schema": {
+        "Completed": {
+          "type": "formula"
+        },
+        "Credentials": {
+          "type": "relation",
+          "relation": "Certification Tracker"
+        },
+        "Credentials complete": {
+          "type": "rollup",
+          "aggregation": "sum",
+          "targetPropertyType": "formula"
+        },
+        "Credentials count": {
+          "type": "rollup",
+          "aggregation": "count",
+          "targetPropertyType": "title"
+        },
+        "Domain values": {
+          "type": "rollup",
+          "targetPropertyType": "select"
+        },
+        "Learning complete": {
+          "type": "rollup",
+          "aggregation": "checked",
+          "targetPropertyType": "checkbox"
+        },
+        "Learning count": {
+          "type": "rollup",
+          "aggregation": "count",
+          "targetPropertyType": "title"
+        },
+        "Learning items": {
+          "type": "relation",
+          "relation": "Learning Roadmap"
+        },
+        "Measure": {
+          "type": "title"
+        },
+        "Mode": {
+          "type": "select",
+          "options": [
+            "Items",
+            "Domains",
+            "Credentials"
+          ]
+        },
+        "Order": {
+          "type": "number"
+        },
+        "Progress": {
+          "type": "formula"
+        },
+        "Topic checks": {
+          "type": "rollup",
+          "targetPropertyType": "checkbox"
+        },
+        "Total": {
+          "type": "formula"
+        }
+      },
+      "views": [
+        {
+          "displayProperties": [
+            "Measure",
+            "Completed",
+            "Credentials",
+            "Credentials complete",
+            "Credentials count",
+            "Domain values",
+            "Learning complete",
+            "Learning count",
+            "Learning items",
+            "Mode",
+            "Order",
+            "Progress",
+            "Topic checks",
+            "Total"
+          ],
+          "name": "Default view",
+          "type": "table"
+        },
+        {
+          "displayProperties": [
+            "Measure",
+            "Completed",
+            "Total",
+            "Progress"
+          ],
+          "name": "Progress summary",
+          "sorts": [
+            {
+              "direction": "ascending",
+              "property": "Order"
+            }
+          ],
+          "type": "table"
+        }
+      ],
+      "records": [
+        {
+          "id": "measure-1",
+          "measure": "Primary career phases",
+          "mode": "Items",
+          "order": 1,
+          "learningItems": [
+            "phase-1",
+            "phase-2",
+            "phase-3",
+            "phase-4",
+            "phase-5",
+            "phase-6",
+            "phase-7",
+            "phase-8",
+            "phase-9"
+          ],
+          "credentials": [],
+          "body": ""
+        },
+        {
+          "id": "measure-2",
+          "measure": "Core foundation domains",
+          "mode": "Domains",
+          "order": 2,
+          "learningItems": [
+            "milestone-1",
+            "milestone-2",
+            "milestone-3",
+            "milestone-4",
+            "milestone-5",
+            "milestone-6"
+          ],
+          "credentials": [],
+          "body": ""
+        },
+        {
+          "id": "measure-3",
+          "measure": "Phase 1 topics",
+          "mode": "Items",
+          "order": 3,
+          "learningItems": [
+            "topic-1001",
+            "topic-1002",
+            "topic-1003",
+            "topic-1004",
+            "topic-1005",
+            "topic-1006",
+            "topic-1007",
+            "topic-1008",
+            "topic-1009",
+            "topic-1010",
+            "topic-1011",
+            "topic-1012",
+            "topic-1013",
+            "topic-1014",
+            "topic-1015",
+            "topic-1016",
+            "topic-1101",
+            "topic-1102",
+            "topic-1103",
+            "topic-1104",
+            "topic-1105",
+            "topic-1106",
+            "topic-1107",
+            "topic-1108",
+            "topic-1109",
+            "topic-1110",
+            "topic-1111",
+            "topic-1112",
+            "topic-1113",
+            "topic-1114",
+            "topic-1201",
+            "topic-1202",
+            "topic-1203",
+            "topic-1204",
+            "topic-1205",
+            "topic-1206",
+            "topic-1207",
+            "topic-1208",
+            "topic-1209",
+            "topic-1210",
+            "topic-2001",
+            "topic-2002",
+            "topic-2003",
+            "topic-2004",
+            "topic-2005",
+            "topic-2006",
+            "topic-2007",
+            "topic-2008",
+            "topic-2009",
+            "topic-2010",
+            "topic-2101",
+            "topic-2102",
+            "topic-2103",
+            "topic-2104",
+            "topic-2105",
+            "topic-2106",
+            "topic-2107",
+            "topic-2108",
+            "topic-2109",
+            "topic-2110",
+            "topic-2111",
+            "topic-2112",
+            "topic-2113",
+            "topic-3001",
+            "topic-3002",
+            "topic-3003",
+            "topic-3004",
+            "topic-3005",
+            "topic-3006",
+            "topic-3007",
+            "topic-3008",
+            "topic-4001",
+            "topic-4002",
+            "topic-4003",
+            "topic-4004",
+            "topic-4005",
+            "topic-4006",
+            "topic-4007",
+            "topic-4008",
+            "topic-4009",
+            "topic-5001",
+            "topic-5002",
+            "topic-5003",
+            "topic-5004",
+            "topic-5005",
+            "topic-5006",
+            "topic-5007",
+            "topic-5008",
+            "topic-6001",
+            "topic-6002",
+            "topic-6003",
+            "topic-6004",
+            "topic-6005",
+            "topic-6006",
+            "topic-6007",
+            "topic-6008",
+            "topic-6009",
+            "topic-6010"
+          ],
+          "credentials": [],
+          "body": ""
+        },
+        {
+          "id": "measure-4",
+          "measure": "Phase 1 certifications",
+          "mode": "Credentials",
+          "order": 4,
+          "learningItems": [],
+          "credentials": [
+            "cert-1",
+            "cert-2",
+            "cert-3",
+            "cert-4",
+            "cert-5",
+            "cert-7",
+            "cert-8",
+            "cert-9",
+            "cert-10",
+            "cert-11",
+            "cert-12",
+            "cert-13",
+            "cert-14"
+          ],
+          "body": ""
+        },
+        {
+          "id": "measure-5",
+          "measure": "Full Stack Development",
+          "mode": "Items",
+          "order": 5,
+          "learningItems": [
+            "full-1",
+            "full-2",
+            "full-3",
+            "full-4",
+            "full-5",
+            "full-6",
+            "full-7",
+            "full-8",
+            "full-9",
+            "full-10",
+            "full-11",
+            "full-12",
+            "full-13",
+            "full-14",
+            "full-15"
+          ],
+          "credentials": [],
+          "body": ""
+        },
+        {
+          "id": "measure-6",
+          "measure": "SQL",
+          "mode": "Items",
+          "order": 6,
+          "learningItems": [
+            "topic-1001",
+            "topic-1002",
+            "topic-1003",
+            "topic-1004",
+            "topic-1005",
+            "topic-1006",
+            "topic-1007",
+            "topic-1008",
+            "topic-1009",
+            "topic-1010",
+            "topic-1011",
+            "topic-1012",
+            "topic-1013",
+            "topic-1014",
+            "topic-1015",
+            "topic-1016",
+            "topic-1101",
+            "topic-1102",
+            "topic-1103",
+            "topic-1104",
+            "topic-1105",
+            "topic-1106",
+            "topic-1107",
+            "topic-1108",
+            "topic-1109",
+            "topic-1110",
+            "topic-1111",
+            "topic-1112",
+            "topic-1113",
+            "topic-1114",
+            "topic-1201",
+            "topic-1202",
+            "topic-1203",
+            "topic-1204",
+            "topic-1205",
+            "topic-1206",
+            "topic-1207",
+            "topic-1208",
+            "topic-1209",
+            "topic-1210"
+          ],
+          "credentials": [],
+          "body": ""
+        },
+        {
+          "id": "measure-7",
+          "measure": "Python",
+          "mode": "Items",
+          "order": 7,
+          "learningItems": [
+            "topic-2001",
+            "topic-2002",
+            "topic-2003",
+            "topic-2004",
+            "topic-2005",
+            "topic-2006",
+            "topic-2007",
+            "topic-2008",
+            "topic-2009",
+            "topic-2010",
+            "topic-2101",
+            "topic-2102",
+            "topic-2103",
+            "topic-2104",
+            "topic-2105",
+            "topic-2106",
+            "topic-2107",
+            "topic-2108",
+            "topic-2109",
+            "topic-2110",
+            "topic-2111",
+            "topic-2112",
+            "topic-2113"
+          ],
+          "credentials": [],
+          "body": ""
+        },
+        {
+          "id": "measure-8",
+          "measure": "Git & GitHub",
+          "mode": "Items",
+          "order": 8,
+          "learningItems": [
+            "topic-3001",
+            "topic-3002",
+            "topic-3003",
+            "topic-3004",
+            "topic-3005",
+            "topic-3006",
+            "topic-3007",
+            "topic-3008"
+          ],
+          "credentials": [],
+          "body": ""
+        },
+        {
+          "id": "measure-9",
+          "measure": "Linux & Shell",
+          "mode": "Items",
+          "order": 9,
+          "learningItems": [
+            "topic-4001",
+            "topic-4002",
+            "topic-4003",
+            "topic-4004",
+            "topic-4005",
+            "topic-4006",
+            "topic-4007",
+            "topic-4008",
+            "topic-4009"
+          ],
+          "credentials": [],
+          "body": ""
+        },
+        {
+          "id": "measure-10",
+          "measure": "Networking",
+          "mode": "Items",
+          "order": 10,
+          "learningItems": [
+            "topic-5001",
+            "topic-5002",
+            "topic-5003",
+            "topic-5004",
+            "topic-5005",
+            "topic-5006",
+            "topic-5007",
+            "topic-5008"
+          ],
+          "credentials": [],
+          "body": ""
+        },
+        {
+          "id": "measure-11",
+          "measure": "DSA",
+          "mode": "Items",
+          "order": 11,
+          "learningItems": [
+            "topic-6001",
+            "topic-6002",
+            "topic-6003",
+            "topic-6004",
+            "topic-6005",
+            "topic-6006",
+            "topic-6007",
+            "topic-6008",
+            "topic-6009",
+            "topic-6010"
+          ],
+          "credentials": [],
+          "body": ""
+        }
+      ]
+    },
+    "view": {
+      "name": "View of Progress Dashboard",
+      "schema": {
+        "Completed": {
+          "type": "formula"
+        },
+        "Credentials": {
+          "type": "relation",
+          "relation": "Certification Tracker"
+        },
+        "Credentials complete": {
+          "type": "rollup",
+          "aggregation": "sum",
+          "targetPropertyType": "formula"
+        },
+        "Credentials count": {
+          "type": "rollup",
+          "aggregation": "count",
+          "targetPropertyType": "title"
+        },
+        "Domain values": {
+          "type": "rollup",
+          "targetPropertyType": "select"
+        },
+        "Learning complete": {
+          "type": "rollup",
+          "aggregation": "checked",
+          "targetPropertyType": "checkbox"
+        },
+        "Learning count": {
+          "type": "rollup",
+          "aggregation": "count",
+          "targetPropertyType": "title"
+        },
+        "Learning items": {
+          "type": "relation",
+          "relation": "Learning Roadmap"
+        },
+        "Measure": {
+          "type": "title"
+        },
+        "Mode": {
+          "type": "select",
+          "options": [
+            "Items",
+            "Domains",
+            "Credentials"
+          ]
+        },
+        "Order": {
+          "type": "number"
+        },
+        "Progress": {
+          "type": "formula"
+        },
+        "Topic checks": {
+          "type": "rollup",
+          "targetPropertyType": "checkbox"
+        },
+        "Total": {
+          "type": "formula"
+        }
+      },
+      "views": [
+        {
+          "displayProperties": [
+            "Measure",
+            "Completed",
+            "Total",
+            "Progress"
+          ],
+          "name": "Live progress",
+          "sorts": [
+            {
+              "direction": "ascending",
+              "property": "Order"
+            }
+          ],
+          "type": "table"
+        }
+      ],
+      "linkedTo": "Progress Dashboard"
+    }
+  },
+  "notes": [
+    "Workspace-internal identifiers are replaced with local record IDs.",
+    "Progress formulas are recalculated by the website; Notion history, permissions and nonselected pages are not part of this export.",
+    "All records and exposed properties were retrieved. Content was extracted from 45 pages; some remaining pages were confirmed blank. Notion throttled exhaustive second verification of pages that returned no content element. This export is not a guarantee of complete historical page content."
+  ]
+}
